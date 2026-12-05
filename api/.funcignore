@@ -1,0 +1,15 @@
+.venv
+node_modules
+__pycache__
+.pytest_cache
+tests
+tools
+local.settings.json
+local.settings.example.json
+requirements-dev.txt
+pytest.ini
+package.json
+package-lock.json
+README.md
+.git*
+.secrets

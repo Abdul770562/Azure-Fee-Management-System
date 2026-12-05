@@ -1,0 +1,20 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "ENTRA_TENANT_ID": "<your-tenant-id>",
+    "ENTRA_API_AUDIENCE": "<fee-management-api-client-id-GUID>",
+    "ENTRA_ISSUER": "",
+    "ENTRA_JWKS_URI": "",
+    "SMTP_HOST": "<smtp.host e.g. smtp-mail.outlook.com or smtp.sendgrid.net>",
+    "SMTP_PORT": "587",
+    "SMTP_USER": "<smtp-user>",
+    "SMTP_PASSWORD": "<smtp-password-or-app-password>",
+    "SMTP_FROM": "<sender-address>",
+    "REMINDER_TEST_RECIPIENT": "<optional: send every reminder here for demo>",
+    "REMINDER_BATCH_LIMIT": "1",
+    "REMINDER_TIMER_ENABLED": "false",
+    "SQL_CONNECTION_STRING": "Driver={ODBC Driver 18 for SQL Server};Server=tcp:<server>.database.windows.net,1433;Database=<database>;Uid=<user>;Pwd=<password>;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
+  }
+}

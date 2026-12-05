@@ -1,0 +1,17 @@
+# secrets / local config (never commit)
+.secrets/
+api/.secrets/
+api/local.settings.json
+.env
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.python_packages/
+.vscode/
+*.log
+.secrets*
+**/local.settings.json
+!**/local.settings.example.json
