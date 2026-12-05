@@ -77,7 +77,7 @@ docs/
 ```
 
 ## 7. Database schema summary
-Three tables (full ER diagram and constraints in [architecture.md section 5](docs/architecture.md#5-database-architecture)):
+Three tables (full ER diagram and constraints in [architecture.md section 6](docs/architecture.md#6-database-architecture)):
 
 | Table | Purpose | Key columns |
 |---|---|---|
@@ -96,13 +96,13 @@ Base URL: `https://apim-feemgmt-dwbvgl.azure-api.net/fee/`. Every call needs the
 | `GET /students/{studentId}/fee` | Administrator | Any student's record |
 | `PATCH /students/{studentId}/fee` | Administrator | Update `PaidAmount` and/or `DueDate` |
 
-Responses contain `studentId`, `name`, `course`, `totalFee`, `paidAmount`, `balance`, `dueDate`, `status`, `asOf` (never the email or Entra ID). Status codes: 200, 400, 401, 403, 404, 409, 429, 503, 500. Examples and validation rules: [architecture.md section 6](docs/architecture.md#6-api-architecture).
+Responses contain `studentId`, `name`, `course`, `totalFee`, `paidAmount`, `balance`, `dueDate`, `status`, `asOf` (never the email or Entra ID). Status codes: 200, 400, 401, 403, 404, 409, 429, 503, 500. Examples and validation rules: [architecture.md section 7](docs/architecture.md#7-api-architecture).
 
 ## 9. Security overview
 - Tokens are validated in the Function code (RS256 only; issuer, audience, expiry, scope `access_as_user`). **Roles and the student's identity come only from the token.**
 - The APIM subscription key identifies the client application; it is not user authentication.
 - SQL access uses parameterized queries and an encrypted connection; no secrets are stored in the repository.
-- **Known weaknesses:** the Function URL is publicly reachable and bypasses APIM (token checks still apply); the SQL firewall includes the broad "Allow Azure services" rule as a workaround; no managed identity is used (SQL authentication with a connection string). Details: [architecture.md section 7](docs/architecture.md#7-security-architecture).
+- **Known weaknesses:** the Function URL is publicly reachable and bypasses APIM (token checks still apply); the SQL firewall includes the broad "Allow Azure services" rule as a workaround; no managed identity is used (SQL authentication with a connection string). Details: [architecture.md section 8](docs/architecture.md#8-security-architecture).
 
 ## 10. Reminder workflow
 A timer runs daily at 03:30 UTC (09:00 India time). It finds overdue students with an email address and no earlier reminder for that due date, sends one email each through SendGrid, and records `Sent` or `Failed` in `ReminderLog`. Activities retry three times. For safety the live configuration sends **at most one email per run, to a single test inbox**.
@@ -133,7 +133,7 @@ The seed tool is a dry run by default. From `api`:
 .\.venv\Scripts\python.exe tools\seed_scale_students.py --assume-existing 24      # offline plan, no database
 .\.venv\Scripts\python.exe tools\seed_scale_students.py --secrets <file> --verify # read-only check
 ```
-`--execute` **writes** to the database (insert-only, idempotent, fictional `example.com` data). Read [deployment guide section 5.3](docs/deployment-guide.md#53-the-5000-record-seed-tool) before using it. The seed was run once on 2026-12-05: 24 -> 5,000 rows, no duplicates, original rows unchanged.
+`--execute` **writes** to the database (insert-only, idempotent, fictional `example.com` data). Read [deployment guide section 5.3](docs/deployment-guide.md#53-reaching-5000-student-records) before using it. The seed was run once on 2026-12-05: 24 -> 5,000 rows, no duplicates, original rows unchanged.
 
 ### Load test (read-only, bounded)
 `tools\load_test_readonly.py` sends sequential GET requests through APIM only (`--plan` prints the plan offline).
@@ -159,7 +159,7 @@ Settings live in `api/local.settings.json` locally (git-ignored) and in Function
 | [docs/deployment-guide.md](docs/deployment-guide.md) | Setup, deployment, configuration, testing evidence, troubleshooting, cleanup |
 
 ## 15. Academic context
-This is an assessed Azure assignment; the requirements and their status are summarised in [architecture.md section 1.5](docs/architecture.md#15-assignment-requirements-and-their-status). The demo video required by the assignment is **not yet recorded**.
+This is an assessed Azure assignment; the implemented features are listed in [architecture.md section 2](docs/architecture.md#2-features). The demo video required by the assignment is **not yet recorded**.
 
 ## 16. Known limitations
 - Demo video not recorded.
