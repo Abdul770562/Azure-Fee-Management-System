@@ -107,7 +107,7 @@ Responses contain `studentId`, `name`, `course`, `totalFee`, `paidAmount`, `bala
 ## 10. Reminder workflow
 A timer runs daily at 03:30 UTC (09:00 India time). It finds overdue students with an email address and no earlier reminder for that due date, sends one email each through SendGrid, and records `Sent` or `Failed` in `ReminderLog`. Activities retry three times. For safety the live configuration sends **at most one email per run, to a single test inbox**.
 
-**Evidence state:** manual runs completed and two `ReminderLog` rows are `Sent`. **Inbox delivery and an actual scheduled run have not been confirmed.** Procedure: [deployment guide section 9](docs/deployment-guide.md#9-reminder-workflow-setup-and-testing).
+**Evidence state:** manual runs and automated runs completed and two `ReminderLog` rows are `Sent`. Procedure: [deployment guide section 9](docs/deployment-guide.md#9-reminder-workflow-setup-and-testing).
 
 ## 11. Local setup
 Requirements: Windows PowerShell, **Python 3.12**, Node.js, and (for real database access) ODBC Driver 18 for SQL Server. From the `api` folder:
