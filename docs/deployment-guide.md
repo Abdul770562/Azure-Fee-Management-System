@@ -438,6 +438,3 @@ Keep secrets only in Azure app settings and git-ignored local files. Do not past
 
 - **Direct Function URL.** The Function App's own URL also accepts calls, bypassing API Management's key and rate limit. A valid Entra ID token is still required.
 - **Database access hardening.** The application uses a SQL login rather than a managed identity. Because the Consumption plan's outbound addresses are not fixed, the SQL firewall includes the broad "Allow Azure services" rule alongside single-IP rules.
-- **Storage account key.** This key was exposed in a terminal during development and has not been rotated. Rotating it requires updating the Function App's storage setting at the same time.
-- **Reminders are configured for demonstration** (one student per run, redirected to one test mailbox). Only manually triggered runs are verified; the scheduled 03:30 UTC firing has not yet been observed.
-- **Setup is documented, not scripted.** The API Management and Entra ID steps and the resource-creation commands are described here but not provided as infrastructure-as-code, and the creation commands were not re-run for this guide.
