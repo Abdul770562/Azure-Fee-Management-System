@@ -333,7 +333,7 @@ sequenceDiagram
 8. When SendGrid accepts the message, the row is marked `Sent` with the time. SendGrid then delivers the message to the recipient's mailbox, which happens outside this system. If sending fails, the row is marked `Failed` and the retry policy tries again.
 9. After the loop the orchestrator returns a summary: how many students were found, sent, skipped and failed.
 
-**Evidence.** Orchestrations were started by manual triggers and automated trgeers (9:00 am at morning) and completed (for example `found 1, sent 1`). The application records `Sent` when SendGrid accepts the message.
+**Evidence.** Orchestrations were started by manual triggers and automated triggers (9:00 am at morning) and completed (for example `found 1, sent 1`). The application records `Sent` when SendGrid accepts the message.
 
 ### 4.7 Error handling, retry and monitoring flow
 ```mermaid
@@ -607,7 +607,3 @@ The test script is `api/tools/load_test_readonly.py` (offline plan with `--plan`
 
 1. **Direct Function URL.** The Function App's own URL also accepts calls, bypassing API Management's key and rate limit. A valid Entra ID token is still required.
 2. **Database access hardening.** The application connects with a SQL login rather than a managed identity. Because the Consumption plan's outbound addresses are not fixed, the SQL firewall includes the broad "Allow Azure services" rule alongside single-IP rules.
-3. **Storage account key.** This key was exposed in a terminal during development and has not been rotated.
-4. **Reminders are configured for demonstration.** One student per run, with all emails redirected to one test mailbox. The 03:30 UTC scheduled firing has not yet been observed. Only manually triggered runs are verified. In the recorded demo, the email arrived in the Spam folder.
-5. **Performance evidence is limited.** The load test was 30 sequential requests, and the reminder query has not been timed on the full 5,000 records.
-6. **Setup is documented, not scripted.** API Management, Entra ID and resource creation steps are described in the [deployment guide](deployment-guide.md), not provided as infrastructure-as-code. Only one test student is linked to an Entra ID identity.
