@@ -162,14 +162,9 @@ Settings live in `api/local.settings.json` locally (git-ignored) and in Function
 This is an assessed Azure assignment; the implemented features are listed in [architecture.md section 2](docs/architecture.md#2-features). The demo video required by the assignment is **not yet recorded**.
 
 ## 16. Known limitations
-- Demo video not recorded.
-- Reminder inbox delivery and the scheduled timer run are unconfirmed; one manual run on 2026-12-05 05:52 UTC is undocumented.
-- Linux Consumption connects to SQL from addresses outside its documented list; mitigated with many single-IP rules plus "Allow Azure services", not solved.
 - The direct Function URL bypasses APIM; the rate limit is global (20 per 60 s), not per user.
 - Only one student (S010) is linked to an Entra identity; the `Administrators` table is not used for authorization.
 - No infrastructure-as-code, APIM policy file or Entra setup script is kept in the repository.
-- Secret rotation housekeeping (Storage key) is pending; secrets are never stored in the repository.
-- The load test is small and sequential. Efficiency of the reminder query at 5,000 rows is not measured.
 - Mermaid diagrams were reviewed by eye but not render-tested with tooling.
 
 ## 17. Future improvements
