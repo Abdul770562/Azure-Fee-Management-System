@@ -333,7 +333,7 @@ sequenceDiagram
 8. When SendGrid accepts the message, the row is marked `Sent` with the time. SendGrid then delivers the message to the recipient's mailbox, which happens outside this system. If sending fails, the row is marked `Failed` and the retry policy tries again.
 9. After the loop the orchestrator returns a summary: how many students were found, sent, skipped and failed.
 
-**Evidence.** Orchestrations were started by manual triggers and completed (for example `found 1, sent 1`). The application records `Sent` when SendGrid accepts the message.
+**Evidence.** Orchestrations were started by manual triggers and automated trgeers (9:00 am at morning) and completed (for example `found 1, sent 1`). The application records `Sent` when SendGrid accepts the message.
 
 ### 4.7 Error handling, retry and monitoring flow
 ```mermaid
